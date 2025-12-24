@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special 🎄</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#cfe9ff;
+}
+
+/* ---------- SLIDES ---------- */
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    transform:scale(0.96);
+    transition:opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
+    pointer-events:none;
+}
+
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+    pointer-events:auto;
+}
+
+/* ---------- SNOW ---------- */
+.snow{
+    position:absolute;
+    top:-10px;
+    color:white;
+    pointer-events:none;
+    animation:fall linear infinite, drift ease-in-out infinite;
+}
+
+@keyframes fall{
+    to{ transform:translateY(110vh); }
+}
+@keyframes drift{
+    0%,100%{ margin-left:0 }
+    50%{ margin-left:15px }
+}
+
+/* ---------- BUTTON ---------- */
+button{
+    margin-top:25px;
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#ff4d4d;
+    color:white;
+}
+
+/* ---------- SLIDE 1 ---------- */
+.gift{
+    font-size:90px;
+    animation:pulse 1.4s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+
+.tap-btn{
+    animation:tapPulse 1.6s infinite;
+}
+@keyframes tapPulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.06)}
+    100%{transform:scale(1)}
+}
+
+/* ---------- SLIDE 2 ---------- */
+.snowman{
+    font-size:85px;
+    animation:wave 1.5s infinite;
+}
+@keyframes wave{
+    0%{transform:rotate(0deg)}
+    50%{transform:rotate(10deg)}
+    100%{transform:rotate(0deg)}
+}
+
+/* ---------- SLIDE 3 ---------- */
+.slide3{
+    background:linear-gradient(#001f3f,#004080);
+    color:white;
+}
+
+.handwriting{
+    font-family:cursive;
+    font-size:48px;
+    margin:10px 0;
+}
+
+/* ---------- GIFT BOXES ---------- */
+.gifts{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+}
+
+.box{
+    width:70px;
+    height:70px;
+    background:#ff6f61;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    position:relative;
+    transition:transform 0.4s ease;
+}
+
+.box::before{
+    content:"🎁";
+    font-size:32px;
+    position:absolute;
+}
+
+.box span{
+    opacity:0;
+    transition:opacity 0.4s ease;
+}
+
+.box.open{
+    transform:scale(1.1);
+    background:#4CAF50;
+}
+
+.box.open::before{
+    content:"";
+}
+
+.box.open span{
+    opacity:1;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- SLIDE 1 ---------- -->
+<div class="slide active" id="slide1">
+    <h2>For Someone Special 💙</h2>
+    <div class="gift">🎁</div>
+    <p>Tap on Me</p>
+    <button class="tap-btn" onclick="nextSlide(2)">Tap on Me</button>
+</div>
+
+<!-- ---------- SLIDE 2 ---------- -->
+<div class="slide" id="slide2">
+    <div class="snowman">☃️</div>
+    <h2>This Christmas,<br>Something Special for you</h2>
+    <button onclick="nextSlide(3)">Open it</button>
+</div>
+
+<!-- ---------- SLIDE 3 ---------- -->
+<div class="slide slide3" id="slide3">
+    <div style="font-size:85px;">🎅</div>
+    <div class="handwriting">Just for you</div>
+    <p>I don't need a gift, because</p>
+
+    <div class="gifts">
+        <div class="box" onclick="openBox(this)"><span>You</span></div>
+        <div class="box" onclick="openBox(this)"><span>are</span></div>
+        <div class="box" onclick="openBox(this)"><span>my</span></div>
+        <div class="box" onclick="openBox(this)"><span>cutest</span></div>
+        <div class="box" onclick="openBox(this)"><span>gift</span></div>
+    </div>
+</div>
+
+<script>
+/* SLIDE CONTROL */
+function nextSlide(n){
+    document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+    document.getElementById('slide'+n).classList.add('active');
+}
+
+/* SNOW EFFECT */
+function snow(){
+    const s=document.createElement("div");
+    s.className="snow";
+    s.innerHTML="❄";
+    s.style.left=Math.random()*window.innerWidth+"px";
+    s.style.fontSize=(Math.random()*10+10)+"px";
+    s.style.opacity=Math.random();
+    s.style.animationDuration=`${Math.random()*3+3}s, ${Math.random()*4+3}s`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),6000);
+}
+setInterval(snow,120);
+
+/* OPEN GIFT BOX */
+function openBox(box){
+    box.classList.add("open");
+}
+</script>
+
+</body>
+</html>
+
+
